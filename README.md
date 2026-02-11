@@ -1,5 +1,8 @@
 # Fix Speakers on Samsung Galaxy Book3 Pro 360 (965QFG) — Ubuntu Guide
 
+# A kernel patch adding `0x144dc1cb` to the quirk table was applied to the Kernal on 11/02/26
+
+
 ## The Problem
 
 On a fresh Ubuntu install, the Samsung Galaxy Book3 Pro 360 (NP965QFG) loads audio drivers correctly but the **speakers produce no sound**. Headphones and Bluetooth audio work fine.
@@ -98,4 +101,3 @@ The Realtek ALC298 in this laptop needs the `ALC298_FIXUP_SAMSUNG_AMP_V2` kernel
 
 The closely related Samsung Galaxy Book2 Pro 360 (960QFG, subsystem `0x144dc1ca`) *is* in the kernel quirk table — but the Book3 Pro 360 (965QFG, subsystem `0x144dc1cb`) is not. The manual `hda_model` override forces the same quirk to apply.
 
-A kernel patch adding `0x144dc1cb` to the quirk table would make this work out of the box.
